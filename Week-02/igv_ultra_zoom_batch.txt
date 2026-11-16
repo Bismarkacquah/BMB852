@@ -1,6 +1,6 @@
-snapshotDirectory C:/Users/bxa5404/appbio-2026.worktrees/BMB852/Week-2/results/igv
-genome C:/Users/bxa5404/appbio-2026.worktrees/BMB852/Week-2/data/GCA_000002425.2_Phypa_V3_genomic.fna
-load C:/Users/bxa5404/appbio-2026.worktrees/BMB852/Week-2/data/GCA_000002425.2_Phypa_V3_genomic.gff
+snapshotDirectory C:/Users/bxa5404/appbio-2026.worktrees/BMB852/Week-02/results/igv
+genome C:/Users/bxa5404/appbio-2026.worktrees/BMB852/Week-02/data/GCA_000002425.2_Phypa_V3_genomic.fna
+load C:/Users/bxa5404/appbio-2026.worktrees/BMB852/Week-02/data/GCA_000002425.2_Phypa_V3_genomic.gff
 goto CM009316.1:8900-13200
 expand
 snapshot physcomitrium_PHYPA_000001_ultra_zoom.png
