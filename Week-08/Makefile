@@ -4,9 +4,9 @@ SHELL := /bin/bash
 .DEFAULT_GOAL := all
 .DELETE_ON_ERROR:
 PYTHON ?= python3
-VCF ?= ../Week-7/expanded/results/ERR8982185.20M.pass.vcf.gz
-REFERENCE ?= ../Week-5/fasta/GCA_000002425.2_Phypa_V3_genomic.fna
-GFF ?= ../Week-2/data/GCA_000002425.2_Phypa_V3_genomic.gff
+VCF ?= ../Week-07/expanded/results/ERR8982185.20M.pass.vcf.gz
+REFERENCE ?= ../Week-05/fasta/GCA_000002425.2_Phypa_V3_genomic.fna
+GFF ?= ../Week-02/data/GCA_000002425.2_Phypa_V3_genomic.gff
 
 SAMPLES := ERR8982183 ERR8982184 ERR8982185 ERR8982186 ERR8982187
 PAIRS ?= 20000000

@@ -27,7 +27,7 @@ def display_path(path):
 
 
 bams = {s: root / f'samples/{s}/{s}.sorted.bam' for s in runs}
-bams['ERR8982185'] = root.parent / 'Week-7/expanded/bam/ERR8982185.20M.sorted.bam'
+bams['ERR8982185'] = root.parent / 'Week-07/expanded/bam/ERR8982185.20M.sorted.bam'
 # Use the rebuilt Week 8 BAM if a different PAIRS setting generated one.
 if (root / 'samples/ERR8982185/ERR8982185.sorted.bam').exists():
     bams['ERR8982185'] = root / 'samples/ERR8982185/ERR8982185.sorted.bam'

@@ -21,7 +21,7 @@ for row in metadata:
     run = row['run_accession']
     manifest_path = root / f'samples/{run}/raw/download.json'
     if not manifest_path.exists() and run == 'ERR8982185':
-        manifest_path = root.parent / 'Week-7/expanded/provenance/download.json'
+        manifest_path = root.parent / 'Week-07/expanded/provenance/download.json'
     read_subsets[run] = json.loads(manifest_path.read_text())
 (root / 'provenance/read-subsets.json').write_text(json.dumps(read_subsets, indent=2) + '\n')
 images = ['01_sample_variant_counts.png', '02_quality_depth.png', '03_predicted_impacts.png', '04_observed_call_overlap.png', '05_five_sample_genotypes.png', '07_regional_coverage.png']

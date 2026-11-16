@@ -13,9 +13,9 @@ signature=$( { printf '%s\n' "$run" "$ref" "$pairs"; sha256sum "$ref" "$0" scrip
 if [[ -s "$out/processing.signature" && -s "$out/inputs.sha256" && "$(cat "$out/processing.signature")" == "$signature" ]] && sha256sum -c "$out/inputs.sha256" > /dev/null 2>&1; then
     exit 0
 fi
-if [[ "$run" == ERR8982185 && "$pairs" == 20000000 && -s ../Week-7/expanded/results/ERR8982185.20M.pass.vcf.gz && -s ../Week-7/expanded/bam/ERR8982185.20M.sorted.bam && -s ../Week-7/expanded/bam/ERR8982185.20M.sorted.bam.bai ]]; then
+if [[ "$run" == ERR8982185 && "$pairs" == 20000000 && -s ../Week-07/expanded/results/ERR8982185.20M.pass.vcf.gz && -s ../Week-07/expanded/bam/ERR8982185.20M.sorted.bam && -s ../Week-07/expanded/bam/ERR8982185.20M.sorted.bam.bai ]]; then
     # The identical Week 7 sample was already independently processed.
-    cp ../Week-7/expanded/results/ERR8982185.20M.pass.vcf.gz "$out/$run.pass.vcf.gz"
+    cp ../Week-07/expanded/results/ERR8982185.20M.pass.vcf.gz "$out/$run.pass.vcf.gz"
     printf '%s\n' 'Reused independently processed Week 7 20M PASS VCF; identical reference and filters.' > "$out/reuse.txt"
 else
     # A separately started prefetch may already be writing this sample's files.

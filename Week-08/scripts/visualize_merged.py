@@ -36,7 +36,7 @@ patterns = Counter(''.join('1' if p else '0' for p in row[2]) for row in rows)
 assert dict(patterns) == expected['presence_patterns']
 contigs = list(dict.fromkeys(row[0] for row in rows))
 lengths = {}
-fai = ROOT / '../Week-5/fasta/GCA_000002425.2_Phypa_V3_genomic.fna.fai'
+fai = ROOT / '../Week-05/fasta/GCA_000002425.2_Phypa_V3_genomic.fna.fai'
 for line in fai.read_text().splitlines():
     f = line.split('\t')
     lengths[f[0]] = int(f[1])

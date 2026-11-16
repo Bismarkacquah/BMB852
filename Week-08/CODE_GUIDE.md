@@ -1,6 +1,6 @@
 # Week 8  -  commands in chronological order
 
-This guide explains the actual analysis, from the reference files to a five-sample IGV session. Run shell commands in Linux or WSL, from `Week-8/`. The Makefile runs the same steps and stops when a command fails. Results must come from the real inputs; the tests use temporary synthetic fixtures only.
+This guide explains the actual analysis, from the reference files to a five-sample IGV session. Run shell commands in Linux or WSL, from `Week-08/`. The Makefile runs the same steps and stops when a command fails. Results must come from the real inputs; the tests use temporary synthetic fixtures only.
 
 ```mermaid
 flowchart LR
@@ -26,7 +26,7 @@ conda env create -f environment.yml   # Install the declared tools into a separa
 conda activate bmmb852-week8          # Select that environment for all following commands.
 ```
 
-Create the environment while already in `Week-8/`, or pass the full path to `environment.yml`. Conda/Mamba must already be installed. The environment declares Python, BWA, SAMtools, BCFtools, cutadapt, Java, matplotlib, Make, and curl. Java runs SnpEff; an IGV installation with Java 21 and a working graphical display is needed for snapshots. Read [the tested versions](provenance/all-tool-versions.txt) and [SnpEff version](provenance/snpeff-version.txt).
+Create the environment while already in `Week-08/`, or pass the full path to `environment.yml`. Conda/Mamba must already be installed. The environment declares Python, BWA, SAMtools, BCFtools, cutadapt, Java, matplotlib, Make, and curl. Java runs SnpEff; an IGV installation with Java 21 and a working graphical display is needed for snapshots. Read [the tested versions](provenance/all-tool-versions.txt) and [SnpEff version](provenance/snpeff-version.txt).
 
 For this workstation only, existing environments are selected with:
 
@@ -39,8 +39,8 @@ export PATH=/opt/bmb852/week5/bin:/opt/miniforge3/envs/bioinfo/bin:$PATH
 ## 1. Define the samples and obtain the exact reference
 
 ```bash
-reference=../Week-5/fasta/GCA_000002425.2_Phypa_V3_genomic.fna
-annotation=../Week-2/data/GCA_000002425.2_Phypa_V3_genomic.gff
+reference=../Week-05/fasta/GCA_000002425.2_Phypa_V3_genomic.fna
+annotation=../Week-02/data/GCA_000002425.2_Phypa_V3_genomic.gff
 runs="ERR8982183 ERR8982184 ERR8982185 ERR8982186 ERR8982187"
 pairs=20000000
 threads=4
@@ -82,7 +82,7 @@ python3 scripts/download_sample.py --run "$run" --pairs "$pairs" --output "$out/
 | `2>&1` | Save error messages in the same log. |
 | `"$variable"` | Expand a shell variable while keeping paths as one argument. |
 
-The downloader reads ordered HTTPS byte ranges, decompresses them, and retains exactly the first N complete records from each mate. It checks FASTQ structure and equal sequence/quality lengths, hashes the read IDs, verifies synchronization of the two mates, and writes checksums plus `download.json`. This subset is deterministic, but is not random or the complete run. See [the full downloader](scripts/download_sample.py) and [the shared range-reader implementation](../Week-7/scripts/download_subset.py).
+The downloader reads ordered HTTPS byte ranges, decompresses them, and retains exactly the first N complete records from each mate. It checks FASTQ structure and equal sequence/quality lengths, hashes the read IDs, verifies synchronization of the two mates, and writes checksums plus `download.json`. This subset is deterministic, but is not random or the complete run. See [the full downloader](scripts/download_sample.py) and [the shared range-reader implementation](../Week-07/scripts/download_subset.py).
 
 The processing script waits for a separately started prefetch of the same run. [check_download.py](scripts/check_download.py) verifies the sample, pair count, matching mate IDs, and compressed-file checksums before an existing download is reused. Incomplete `.part` files are not accepted as completed inputs.
 
@@ -289,9 +289,9 @@ Representative batch commands, in execution order:
 ```text
 new
 genome /absolute/path/to/reference.fna
-snapshotDirectory /absolute/path/to/Week-8/png
-load /absolute/path/to/Week-8/results/five_samples.annotated.vcf.gz
-load /absolute/path/to/Week-8/results/igv_genes.bed
+snapshotDirectory /absolute/path/to/Week-08/png
+load /absolute/path/to/Week-08/results/five_samples.annotated.vcf.gz
+load /absolute/path/to/Week-08/results/igv_genes.bed
 maxPanelHeight 2400
 setSequenceShowTranslation false
 expand
@@ -304,7 +304,7 @@ scrollToTop
 goto CHROM:START-END
 sort BASE CHROM:POSITION
 snapshot 06_candidate_1.png
-saveSession /absolute/path/to/Week-8/igv/five_samples.session.xml
+saveSession /absolute/path/to/Week-08/igv/five_samples.session.xml
 exit
 ```
 

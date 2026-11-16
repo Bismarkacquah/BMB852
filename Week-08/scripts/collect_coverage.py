@@ -17,8 +17,8 @@ for run in [f'ERR898218{i}' for i in range(3, 8)]:
     bam = directory / f'{run}.sorted.bam'
     flagstat = directory / 'flagstat.txt'
     if run == 'ERR8982185' and not bam.exists():
-        bam = root.parent / 'Week-7/expanded/bam/ERR8982185.20M.sorted.bam'
-        flagstat = root.parent / 'Week-7/expanded/results/flagstat.txt'
+        bam = root.parent / 'Week-07/expanded/bam/ERR8982185.20M.sorted.bam'
+        flagstat = root.parent / 'Week-07/expanded/results/flagstat.txt'
     output = root / f'results/{run}.coverage.tsv'
     with output.open('w') as handle:
         subprocess.run(['samtools', 'coverage', '-q', '20', '-Q', '0', str(bam)], stdout=handle, check=True)

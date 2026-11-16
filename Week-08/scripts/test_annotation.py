@@ -8,7 +8,7 @@ from pathlib import Path
 with tempfile.TemporaryDirectory() as temporary:
     root = Path(temporary)
     fixture = root / 'fixture.vcf'
-    with gzip.open('../Week-7/expanded/results/ERR8982185.20M.pass.vcf.gz', 'rt') as source, fixture.open('w') as out:
+    with gzip.open('../Week-07/expanded/results/ERR8982185.20M.pass.vcf.gz', 'rt') as source, fixture.open('w') as out:
         for line in source:
             if line.startswith('#CHROM'):
                 out.write('\t'.join(line.rstrip().split('\t')[:9] + ['test1', 'test2', 'test3', 'test4', 'test5']) + '\n')

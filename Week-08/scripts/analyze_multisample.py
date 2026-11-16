@@ -35,7 +35,7 @@ def sample_data(f):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--reference', type=Path, default=ROOT.parent / 'Week-5/fasta/GCA_000002425.2_Phypa_V3_genomic.fna')
+    parser.add_argument('--reference', type=Path, default=ROOT.parent / 'Week-05/fasta/GCA_000002425.2_Phypa_V3_genomic.fna')
     args = parser.parse_args()
     callsets, stats, distributions = {}, [], {}
     for run in SAMPLES:
@@ -110,7 +110,7 @@ def main():
     selected = []
     bams = [ROOT / f'samples/{s}/{s}.sorted.bam' for s in SAMPLES]
     if not bams[2].exists():
-        bams[2] = ROOT.parent / 'Week-7/expanded/bam/ERR8982185.20M.sorted.bam'
+        bams[2] = ROOT.parent / 'Week-07/expanded/bam/ERR8982185.20M.sorted.bam'
     reviewed = {}
 
     def suitable_read_view(candidate):

@@ -1,6 +1,6 @@
 # Reproduce Week 8
 
-Use Linux or Ubuntu under WSL2. Run the commands below in a Bash terminal. Keep the whole repository, since the read downloader imports a helper from `Week-7/scripts/`. You need Git, Conda or Mamba, internet access, sufficient free disk space for five sets of reads and BAMs, and a working graphical display for IGV. Full read processing can take many hours and requires substantially more space than the published VCFs and figures.
+Use Linux or Ubuntu under WSL2. Run the commands below in a Bash terminal. Keep the whole repository, since the read downloader imports a helper from `Week-07/scripts/`. You need Git, Conda or Mamba, internet access, sufficient free disk space for five sets of reads and BAMs, and a working graphical display for IGV. Full read processing can take many hours and requires substantially more space than the published VCFs and figures.
 
 ## 1. Get the project and software
 
