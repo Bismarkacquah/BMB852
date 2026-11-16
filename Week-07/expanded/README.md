@@ -154,7 +154,7 @@ or connect it to CRISPR editing.
 ## Graphs from the statistics report
 
 These graphs were generated from the expanded PASS VCF with BCFtools
-`plot-vcfstats`. To recreate them from `Week-7/expanded`, run `make plots`.
+`plot-vcfstats`. To recreate them from `Week-07/expanded`, run `make plots`.
 The commands behind that target are:
 
 ```bash
@@ -202,7 +202,7 @@ not be read as a second estimate of the mean genome depth of 8.42.
 ## Reproduce these results
 
 Follow the environment and reference setup in the [main report](../README.md),
-then run these commands from `Week-7/expanded`:
+then run these commands from `Week-07/expanded`:
 
 ```bash
 make all THREADS=4 SORT_THREADS=2
@@ -215,7 +215,7 @@ make igv IGV_ROOT=C:/path/to/BMB852
 ```
 
 In IGV, choose **Tools > Run Batch Script** and open
-`Week-7/expanded/scripts/igv_local_batch.txt`. The script recreates the
+`Week-07/expanded/scripts/igv_local_batch.txt`. The script recreates the
 views and saves the screenshots. Generated scripts and sessions contain
 local paths and are excluded from Git. Large FASTQ and BAM files are also
 kept local; the Makefile regenerates them.

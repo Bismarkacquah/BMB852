@@ -11,11 +11,11 @@ root = args.igv_root.rstrip('/').replace('\\', '/') if args.igv_root else week7.
 commands = [
     'new',
     'setSleepInterval 500',
-    f'genome {root}/Week-5/fasta/GCA_000002425.2_Phypa_V3_genomic.fna',
-    f'snapshotDirectory {root}/Week-7/screenshots',
-    f'load {root}/Week-7/results/ERR8982185.vcf',
-    f'load {root}/Week-5/bam/ERR8982185.sorted.bam',
-    f'load {root}/Week-7/results/ERR8982185.pass.vcf',
+    f'genome {root}/Week-05/fasta/GCA_000002425.2_Phypa_V3_genomic.fna',
+    f'snapshotDirectory {root}/Week-07/screenshots',
+    f'load {root}/Week-07/results/ERR8982185.vcf',
+    f'load {root}/Week-05/bam/ERR8982185.sorted.bam',
+    f'load {root}/Week-07/results/ERR8982185.pass.vcf',
     'maxPanelHeight 600',
     'setSequenceShowTranslation false',
     'goto CM009322.1:3189400-3191050',
@@ -30,7 +30,7 @@ commands = [
     'sort base CM009334.1:8569458',
     'snapshot week7_second_snp.png',
     'goto CM009322.1:3189480-3189585',
-    f'saveSession {root}/Week-7/scripts/igv_local_session.xml',
+    f'saveSession {root}/Week-07/scripts/igv_local_session.xml',
 ]
 output = week7 / 'scripts' / 'igv_local_batch.txt'
 output.write_text('\n'.join(commands) + '\n', encoding='utf-8')

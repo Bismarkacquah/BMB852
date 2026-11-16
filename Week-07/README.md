@@ -33,7 +33,7 @@ analysis does not determine which differences, if any, were caused by editing.
 
 ## Changes to the Week 5 Makefile
 
-The [Week 5 Makefile](../Week-5/Makefile) now has a `variants` target that
+The [Week 5 Makefile](../Week-05/Makefile) now has a `variants` target that
 builds the BAM when needed and calls the [Week 7 Makefile](Makefile).
 The [expanded Makefile](expanded/Makefile) repeats the analysis with the
 larger read subset. I kept the same reference, trimming settings, and
@@ -51,7 +51,7 @@ This is the calling command from the expanded workflow:
 
 ```bash
 bcftools mpileup -Ou \
-  -f ../../Week-5/fasta/GCA_000002425.2_Phypa_V3_genomic.fna \
+  -f ../../Week-05/fasta/GCA_000002425.2_Phypa_V3_genomic.fna \
   -q 20 -Q 20 -d 1000 -a FORMAT/DP,FORMAT/AD \
   bam/ERR8982185.20M.sorted.bam | \
 bcftools call -mv --ploidy 1 -Oz \
@@ -235,7 +235,7 @@ errors or show that a difference was caused by CRISPR editing.
 ### Run the statistics report
 
 The expanded Makefile saves reports from `bcftools stats` for both raw and
-PASS calls. From `Week-7/expanded`, run:
+PASS calls. From `Week-07/expanded`, run:
 
 ```bash
 make stats
@@ -261,7 +261,7 @@ The complete [PASS statistics](expanded/results/pass.stats.txt),
 ### Graphs from the statistics report
 
 These graphs were generated from the expanded PASS VCF with BCFtools
-`plot-vcfstats`. To recreate them from `Week-7/expanded`, run `make plots`.
+`plot-vcfstats`. To recreate them from `Week-07/expanded`, run `make plots`.
 The commands behind that target are:
 
 ```bash
@@ -332,7 +332,7 @@ make igv
 
 For Windows IGV from WSL, replace the last command with
 `make igv IGV_ROOT=C:/path/to/BMB852`. In IGV, choose **Tools > Run Batch Script**
-and open `Week-7/expanded/scripts/igv_local_batch.txt`. The generated script
+and open `Week-07/expanded/scripts/igv_local_batch.txt`. The generated script
 loads the data and saves the screenshots. The BAM needs its `.bai` index,
 the reference needs its `.fai`, and each compressed VCF needs its `.tbi`.
 

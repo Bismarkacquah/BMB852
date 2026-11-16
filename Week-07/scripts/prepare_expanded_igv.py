@@ -76,11 +76,11 @@ if not selected:
 (expanded / 'results/igv-selected-variants.json').write_text(json.dumps(selected, indent=2) + '\n')
 commands = [
     'new', 'setSleepInterval 1000',
-    f'genome {root}/Week-5/fasta/GCA_000002425.2_Phypa_V3_genomic.fna',
-    f'snapshotDirectory {root}/Week-7/expanded/screenshots',
-    f'load {root}/Week-7/expanded/results/ERR8982185.20M.filtered.vcf.gz',
-    f'load {root}/Week-7/expanded/results/ERR8982185.20M.pass.vcf.gz',
-    f'load {root}/Week-7/expanded/bam/ERR8982185.20M.sorted.bam',
+    f'genome {root}/Week-05/fasta/GCA_000002425.2_Phypa_V3_genomic.fna',
+    f'snapshotDirectory {root}/Week-07/expanded/screenshots',
+    f'load {root}/Week-07/expanded/results/ERR8982185.20M.filtered.vcf.gz',
+    f'load {root}/Week-07/expanded/results/ERR8982185.20M.pass.vcf.gz',
+    f'load {root}/Week-07/expanded/bam/ERR8982185.20M.sorted.bam',
     'maxPanelHeight 800', 'setSequenceShowTranslation false',
     'goto CM009322.1:3189400-3191050',
     'snapshot expanded_original_snp_cluster.png',
@@ -98,6 +98,6 @@ first = selected[0]
 commands += [f"goto {first['chrom']}:{max(1, first['pos'] - 5000)}-{first['pos'] + 5000}",
              'snapshot expanded_regional_overview.png',
              f"goto {first['chrom']}:{max(1, first['pos'] - 40)}-{first['pos'] + 40}",
-             f'saveSession {root}/Week-7/expanded/scripts/igv_local_session.xml']
+             f'saveSession {root}/Week-07/expanded/scripts/igv_local_session.xml']
 (expanded / 'scripts/igv_local_batch.txt').write_text('\n'.join(commands) + '\n')
 print(json.dumps(selected, indent=2))
