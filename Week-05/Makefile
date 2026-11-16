@@ -7,9 +7,9 @@ SHELL := /bin/bash
 .DELETE_ON_ERROR:
 # Moss reference and trimmed paired-end inputs.
 REFERENCE := fasta/GCA_000002425.2_Phypa_V3_genomic.fna
-ANNOTATION := ../Week-2/data/GCA_000002425.2_Phypa_V3_genomic.gff
-READ1 := ../Week-4/data/trimmed/ERR8982185_1.trimmed.fastq.gz
-READ2 := ../Week-4/data/trimmed/ERR8982185_2.trimmed.fastq.gz
+ANNOTATION := ../Week-02/data/GCA_000002425.2_Phypa_V3_genomic.gff
+READ1 := ../Week-04/data/trimmed/ERR8982185_1.trimmed.fastq.gz
+READ2 := ../Week-04/data/trimmed/ERR8982185_2.trimmed.fastq.gz
 # Name alignment and coverage outputs once for reuse below.
 BAM := bam/ERR8982185.sorted.bam
 STATS := bam/ERR8982185.flagstat.txt

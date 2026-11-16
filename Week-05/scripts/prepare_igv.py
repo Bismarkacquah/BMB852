@@ -9,7 +9,7 @@ host = (args.igv_root or root.as_posix()).replace("\\", "/").rstrip("/")  # Norm
 parent = host.rsplit("/", 1)[0]  # Week-2 is next to Week-5.
 commands = ["new", f"snapshotDirectory {host}/screenshots",
             f"genome {host}/fasta/GCA_000002425.2_Phypa_V3_genomic.fna",
-            f"load {parent}/Week-2/data/GCA_000002425.2_Phypa_V3_genomic.gff",
+            f"load {parent}/Week-02/data/GCA_000002425.2_Phypa_V3_genomic.gff",
             f"load {host}/bam/ERR8982185.sorted.bam", "maxPanelHeight 500"]  # Load matching inputs.
 views = [("CM009336.1:3475540-3475640", "week5_zoom_mismatches.png"),
          ("CM009316.1:618250-618310", "week5_zoom_read_end.png"),

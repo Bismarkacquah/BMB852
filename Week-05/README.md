@@ -8,8 +8,8 @@ and the paired-end reads trimmed in Week 4.
 
 - Assembly: `GCA_000002425.2_Phypa_V3`
 - Genome: `fasta/GCA_000002425.2_Phypa_V3_genomic.fna`
-- Annotation: `../Week-2/data/GCA_000002425.2_Phypa_V3_genomic.gff`
-- Reads: `../Week-4/data/trimmed/ERR8982185_1.trimmed.fastq.gz` and `_2.trimmed.fastq.gz`
+- Annotation: `../Week-02/data/GCA_000002425.2_Phypa_V3_genomic.gff`
+- Reads: `../Week-04/data/trimmed/ERR8982185_1.trimmed.fastq.gz` and `_2.trimmed.fastq.gz`
 
 The reference, annotation, and reads all come from *P. patens*.
 
@@ -22,7 +22,7 @@ The reference, annotation, and reads all come from *P. patens*.
 | Platform | Illumina NovaSeq 6000 |
 | Library | Paired-end whole-genome sequencing |
 
-These identifiers are recorded in the saved [Week 4 metadata](../Week-4/results/ena_ERR8982185.tsv).
+These identifiers are recorded in the saved [Week 4 metadata](../Week-04/results/ena_ERR8982185.tsv).
 
 ## Reproduce this assignment
 
@@ -101,9 +101,9 @@ SHELL := /bin/bash
 .DELETE_ON_ERROR:
 # Moss reference and trimmed paired-end inputs.
 REFERENCE := fasta/GCA_000002425.2_Phypa_V3_genomic.fna
-ANNOTATION := ../Week-2/data/GCA_000002425.2_Phypa_V3_genomic.gff
-READ1 := ../Week-4/data/trimmed/ERR8982185_1.trimmed.fastq.gz
-READ2 := ../Week-4/data/trimmed/ERR8982185_2.trimmed.fastq.gz
+ANNOTATION := ../Week-02/data/GCA_000002425.2_Phypa_V3_genomic.gff
+READ1 := ../Week-04/data/trimmed/ERR8982185_1.trimmed.fastq.gz
+READ2 := ../Week-04/data/trimmed/ERR8982185_2.trimmed.fastq.gz
 # Name alignment and coverage outputs once for reuse below.
 BAM := bam/ERR8982185.sorted.bam
 STATS := bam/ERR8982185.flagstat.txt
@@ -331,7 +331,7 @@ locus.
    `fasta/GCA_000002425.2_Phypa_V3_genomic.fna`.
 2. Use **File > Load from File** to select `bam/ERR8982185.sorted.bam`.
    Keep `ERR8982185.sorted.bam.bai` beside the BAM.
-3. Load `../Week-2/data/GCA_000002425.2_Phypa_V3_genomic.gff` as the annotation.
+3. Load `../Week-02/data/GCA_000002425.2_Phypa_V3_genomic.gff` as the annotation.
 4. Enter each coordinate below in the search box.
 
 Run `make igv` to generate a batch script for your checkout. It reproduces
@@ -432,7 +432,7 @@ expression.
 The assignment files are organized as follows:
 
 ```text
-Week-5/
+Week-05/
 |-- bam/          BAM, index, and alignment statistics
 |-- fasta/        reference FASTA and indexes
 |-- screenshots/  nine saved IGV images

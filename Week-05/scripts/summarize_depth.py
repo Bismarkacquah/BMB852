@@ -15,7 +15,7 @@ with (root / "coverage/ERR8982185.covered_depth.tsv").open() as handle:  # Strea
         maximum = max(maximum, depth)  # Track the largest depth.
 counts = []  # Keep read and base totals for each mate separately.
 for mate in (1, 2):  # Process R1 and R2.
-    path = root.parent / f"Week-4/data/trimmed/ERR8982185_{mate}.trimmed.fastq.gz"  # Input mate.
+    path = root.parent / f"Week-04/data/trimmed/ERR8982185_{mate}.trimmed.fastq.gz"  # Input mate.
     reads = bases = 0  # Reset mate counters.
     with gzip.open(path, "rt") as handle:  # Decode gzip as text.
         for index, line in enumerate(handle):  # FASTQ records contain four lines.

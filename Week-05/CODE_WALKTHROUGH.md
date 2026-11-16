@@ -41,9 +41,9 @@ SHELL := /bin/bash
 .DELETE_ON_ERROR:
 # Moss reference and trimmed paired-end inputs.
 REFERENCE := fasta/GCA_000002425.2_Phypa_V3_genomic.fna
-ANNOTATION := ../Week-2/data/GCA_000002425.2_Phypa_V3_genomic.gff
-READ1 := ../Week-4/data/trimmed/ERR8982185_1.trimmed.fastq.gz
-READ2 := ../Week-4/data/trimmed/ERR8982185_2.trimmed.fastq.gz
+ANNOTATION := ../Week-02/data/GCA_000002425.2_Phypa_V3_genomic.gff
+READ1 := ../Week-04/data/trimmed/ERR8982185_1.trimmed.fastq.gz
+READ2 := ../Week-04/data/trimmed/ERR8982185_2.trimmed.fastq.gz
 # Name alignment and coverage outputs once for reuse below.
 BAM := bam/ERR8982185.sorted.bam
 STATS := bam/ERR8982185.flagstat.txt
@@ -136,11 +136,11 @@ spots=1000
 # NCBI provides both reference sequence and annotation for this assembly.
 base="https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/002/425/$assembly"
 # Create input directories; existing directories and files are preserved.
-mkdir -p fasta ../Week-2/data ../Week-4/data/raw ../Week-4/data/trimmed
+mkdir -p fasta ../Week-02/data ../Week-04/data/raw ../Week-04/data/trimmed
 # Retrieve each missing reference input; reuse the original Week-2 files if available.
 for ext in fna gff; do
     # Use the assembly-specific name to keep FASTA and annotation matched.
-    target="../Week-2/data/${assembly}_genomic.$ext"
+    target="../Week-02/data/${assembly}_genomic.$ext"
     # A nonempty existing file does not need another download.
     if [[ ! -s "$target" ]]; then
         # Fail on HTTP errors, follow redirects, and retry transient failures.
@@ -154,20 +154,20 @@ for ext in fna gff; do
 done
 # Keep a local FASTA copy for the Week-5 folder and IGV.
 if [[ ! -s "fasta/${assembly}_genomic.fna" ]]; then
-    cp "../Week-2/data/${assembly}_genomic.fna" "fasta/${assembly}_genomic.fna"
+    cp "../Week-02/data/${assembly}_genomic.fna" "fasta/${assembly}_genomic.fna"
 fi
 # Download and trim only when either trimmed mate is missing.
-if [[ ! -s "../Week-4/data/trimmed/${run}_1.trimmed.fastq.gz" || ! -s "../Week-4/data/trimmed/${run}_2.trimmed.fastq.gz" ]]; then
+if [[ ! -s "../Week-04/data/trimmed/${run}_1.trimmed.fastq.gz" || ! -s "../Week-04/data/trimmed/${run}_2.trimmed.fastq.gz" ]]; then
     # Reuse the raw subset if both mates are already present.
-    if [[ ! -s "../Week-4/data/raw/${run}_1.fastq.gz" || ! -s "../Week-4/data/raw/${run}_2.fastq.gz" ]]; then
+    if [[ ! -s "../Week-04/data/raw/${run}_1.fastq.gz" || ! -s "../Week-04/data/raw/${run}_2.fastq.gz" ]]; then
         # Split paired reads into mate files, compress them, and stop at spot 1,000.
-        fastq-dump --split-files --gzip --maxSpotId "$spots" --outdir ../Week-4/data/raw "$run"
+        fastq-dump --split-files --gzip --maxSpotId "$spots" --outdir ../Week-04/data/raw "$run"
     fi
     # Use two cores, trim the two Illumina adapters, trim ends at Q20, and require 30 bases.
     # -o and -p name the paired output files; the final two arguments are raw mate inputs.
     cutadapt -j 2 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCA -A AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT -q 20,20 -m 30 \
-        -o "../Week-4/data/trimmed/${run}_1.trimmed.fastq.gz" -p "../Week-4/data/trimmed/${run}_2.trimmed.fastq.gz" \
-        "../Week-4/data/raw/${run}_1.fastq.gz" "../Week-4/data/raw/${run}_2.fastq.gz"
+        -o "../Week-04/data/trimmed/${run}_1.trimmed.fastq.gz" -p "../Week-04/data/trimmed/${run}_2.trimmed.fastq.gz" \
+        "../Week-04/data/raw/${run}_1.fastq.gz" "../Week-04/data/raw/${run}_2.fastq.gz"
 fi
 ```
 
@@ -191,7 +191,7 @@ with (root / "coverage/ERR8982185.covered_depth.tsv").open() as handle:  # Strea
         maximum = max(maximum, depth)  # Track the largest depth.
 counts = []  # Keep read and base totals for each mate separately.
 for mate in (1, 2):  # Process R1 and R2.
-    path = root.parent / f"Week-4/data/trimmed/ERR8982185_{mate}.trimmed.fastq.gz"  # Input mate.
+    path = root.parent / f"Week-04/data/trimmed/ERR8982185_{mate}.trimmed.fastq.gz"  # Input mate.
     reads = bases = 0  # Reset mate counters.
     with gzip.open(path, "rt") as handle:  # Decode gzip as text.
         for index, line in enumerate(handle):  # FASTQ records contain four lines.
@@ -225,7 +225,7 @@ host = (args.igv_root or root.as_posix()).replace("\\", "/").rstrip("/")  # Norm
 parent = host.rsplit("/", 1)[0]  # Week-2 is next to Week-5.
 commands = ["new", f"snapshotDirectory {host}/screenshots",
             f"genome {host}/fasta/GCA_000002425.2_Phypa_V3_genomic.fna",
-            f"load {parent}/Week-2/data/GCA_000002425.2_Phypa_V3_genomic.gff",
+            f"load {parent}/Week-02/data/GCA_000002425.2_Phypa_V3_genomic.gff",
             f"load {host}/bam/ERR8982185.sorted.bam", "maxPanelHeight 500"]  # Load matching inputs.
 views = [("CM009336.1:3475540-3475640", "week5_zoom_mismatches.png"),
          ("CM009316.1:618250-618310", "week5_zoom_read_end.png"),
