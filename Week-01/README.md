@@ -118,11 +118,11 @@ C:\Users\bxa5404\Documents\GitHub\BMB852\Week-1
 The following examples use the path printed by `pwd`.
 
 ```bash
-cat C:/Users/bxa5404/Documents/GitHub/BMB852/Week-1/data/raw/fasta/sequences.fa
-cat C:/Users/bxa5404/Documents/GitHub/BMB852/Week-1/data/raw/fastq/reads.fq
-cat C:/Users/bxa5404/Documents/GitHub/BMB852/Week-1/data/processed/trimmed-reads.fq
-cat C:/Users/bxa5404/Documents/GitHub/BMB852/Week-1/results/analysis/summary.txt
-cat C:/Users/bxa5404/Documents/GitHub/BMB852/Week-1/scripts/analyze.py
+cat C:/Users/bxa5404/Documents/GitHub/BMB852/Week-01/data/raw/fasta/sequences.fa
+cat C:/Users/bxa5404/Documents/GitHub/BMB852/Week-01/data/raw/fastq/reads.fq
+cat C:/Users/bxa5404/Documents/GitHub/BMB852/Week-01/data/processed/trimmed-reads.fq
+cat C:/Users/bxa5404/Documents/GitHub/BMB852/Week-01/results/analysis/summary.txt
+cat C:/Users/bxa5404/Documents/GitHub/BMB852/Week-01/scripts/analyze.py
 ```
 
 ## Summary
