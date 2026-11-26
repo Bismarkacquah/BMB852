@@ -1,10 +1,14 @@
 # Week 13 - Evaluate RNA-seq simulations
 
-Run `make` with R, optparse, PROPER, edgeR, and DESeq2 installed. The Makefile runs the Biostar 2026 simulation and differential expression scripts under [src](src/) with seeds 84 and 85. Each run uses the course defaults of 10,000 genes, three replicates per group, low dispersion based on Bottomly, and a target library size of one million reads.
+This week I used simulated RNA-seq counts to see how well edgeR and DESeq2 could pick out genes that I knew had changed. I started with seed 84 to match the walkthrough and ran the simulation again with seed 85 to see how much my results would change.
 
-The [evaluation script](src/evaluate.R) matches method output to the simulated truth by gene ID. A gene is called differentially expressed at FDR < 0.05. A call on a changed gene is a TP and a call on an unchanged gene is an FP. A reported FDR of 0.05 or greater gives an FN for a changed gene or a TN for an unchanged gene. Genes absent from the method output or without a reported FDR are counted as untested. The Biostar scripts replace missing adjusted p-values with 1 before writing their tables, so those rows count as non-calls.
+## What I ran
 
-## Results
+I used the Biostar scripts with the default settings: 10,000 genes, three samples in each group, low dispersion based on the Bottomly data, and a target of one million reads per sample. To rerun it, install R with optparse, PROPER, edgeR, and DESeq2, then run `make` from this folder.
+
+I matched each gene in the edgeR and DESeq2 output to its status in the simulated counts. I used an FDR cutoff of 0.05. Below that cutoff, a changed gene is a true positive (TP) and an unchanged gene is a false positive (FP). At or above the cutoff, a changed gene is a false negative (FN) and an unchanged gene is a true negative (TN). I counted genes without a reported FDR as untested. The course scripts write some missing adjusted p-values as 1, so those rows count as non-calls.
+
+## What I found
 
 | Seed | Method | TP | FP | TN | FN | Untested | Untested changed | Accuracy | F1 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -13,14 +17,14 @@ The [evaluation script](src/evaluate.R) matches method output to the simulated t
 | 85 | edgeR | 60 | 3 | 2,148 | 39 | 7,750 | 61 | 98.13% | 0.741 |
 | 85 | DESeq2 | 69 | 15 | 2,735 | 63 | 7,118 | 28 | 97.29% | 0.639 |
 
-Accuracy is (TP + TN) / (TP + FP + TN + FN). F1 is 2TP / (2TP + FP + FN). edgeR scored higher on both measures in each run. DESeq2 recovered more true changes and called more false positives. The scores apply to each method's reported genes. edgeR uses `filterByExpr`, while the DESeq2 script retains genes with at least 10 total reads, so the methods report different sets of genes.
+In the first run, edgeR called 50 genes significant, which matched the walkthrough. Checking those 50 against the simulation showed that 46 really had changed. I got the same 163 changed genes as the walkthrough, although the downloaded simulator marked 132 of them as passing its total-count filter. The example in the walkthrough reports 99.
 
-Seed 84 reproduced the walkthrough's 163 changed genes, 2,201 edgeR fits, and 50 edgeR calls. Of those calls, 46 were true positives. The current simulator flagged 132 changed genes as passing its total-count filter, compared with 99 in the pasted walkthrough example. Under seed 85, the simulator marked 160 genes changed and both methods achieved higher F1 scores.
+DESeq2 picked up more of the changed genes in both runs, but it also called more unchanged genes. edgeR had higher accuracy and F1 both times. I calculated accuracy as (TP + TN) / (TP + FP + TN + FN) and F1 as 2TP / (2TP + FP + FN). Each score is based on the genes that method reported. edgeR uses `filterByExpr` and DESeq2 uses a cutoff of 10 total reads, so the two methods started with different sets of genes. With seed 85, both methods found more true positives and had higher F1 scores.
 
-## Example errors from seed 84
+## A closer look at a few genes
 
-- **GENE-7570, false positive in both methods.** Its simulated status was unchanged. Raw counts were 302, 326, and 372 in A and 821, 944, and 712 in B. The separation persisted after normalization. Both methods estimated a log2 fold change around +1.30, with FDR 0.008014 in edgeR and 3.467e-7 in DESeq2.
-- **GENE-2181, edgeR false negative.** The gene was changed in the simulation. Raw counts rose from 98, 94, and 88 in A to 142, 165, and 170 in B. The estimated log2 fold change was +0.759 and the raw p-value was 0.00145. After multiple-testing adjustment, the FDR was 0.0625.
-- **GENE-748, DESeq2 false negative.** The gene was changed in the simulation. Raw counts dropped from 53, 71, and 75 in A to 24, 41, and 24 in B. The estimated log2 fold change was -1.171 and the adjusted p-value was 0.05206, just above the cutoff.
+- **GENE-7570** was unchanged in the simulation, but I can see why both methods called it. The counts were 302, 326, and 372 in group A and 821, 944, and 712 in group B. The gap remained after normalization, and both methods estimated a log2 fold change of about +1.30. The FDR was 0.008014 in edgeR and 3.467e-7 in DESeq2.
+- **GENE-2181** really changed, and the counts went from 98, 94, and 88 in A to 142, 165, and 170 in B. edgeR estimated a log2 fold change of +0.759. Its raw p-value was 0.00145, but after adjustment across genes the FDR was 0.0625, above my cutoff.
+- **GENE-748** also changed. Its counts went from 53, 71, and 75 in A to 24, 41, and 24 in B. DESeq2 estimated a log2 fold change of -1.171, but the FDR was 0.05206, just above the cutoff.
 
-The [summary CSV](results/summary.csv) and per-seed output under [results](results/) include the inputs, full DE tables, and selected errors with normalized and raw replicate counts. See the [course simulation walkthrough](https://www.biostarhandbook.com/courses/2026/appbio/rnaseq/analysis/rnaseq-simulations/) for the original workflow.
+The [results folder](results/) has the inputs and output for each seed, including the [summary CSV](results/summary.csv) and the raw and normalized counts for the example genes. I used the [Biostar simulation walkthrough](https://www.biostarhandbook.com/courses/2026/appbio/rnaseq/analysis/rnaseq-simulations/) for the workflow.
