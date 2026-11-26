@@ -26,5 +26,3 @@ DESeq2 picked up more of the changed genes in both runs, but it also called more
 - **GENE-7570** was unchanged in the simulation, but I can see why both methods called it. The counts were 302, 326, and 372 in group A and 821, 944, and 712 in group B. The gap remained after normalization, and both methods estimated a log2 fold change of about +1.30. The FDR was 0.008014 in edgeR and 3.467e-7 in DESeq2.
 - **GENE-2181** really changed, and the counts went from 98, 94, and 88 in A to 142, 165, and 170 in B. edgeR estimated a log2 fold change of +0.759. Its raw p-value was 0.00145, but after adjustment across genes the FDR was 0.0625, above my cutoff.
 - **GENE-748** also changed. Its counts went from 53, 71, and 75 in A to 24, 41, and 24 in B. DESeq2 estimated a log2 fold change of -1.171, but the FDR was 0.05206, just above the cutoff.
-
-The [results folder](results/) has the inputs and output for each seed, including the [summary CSV](results/summary.csv) and the raw and normalized counts for the example genes. I used the [Biostar simulation walkthrough](https://www.biostarhandbook.com/courses/2026/appbio/rnaseq/analysis/rnaseq-simulations/) for the workflow.
