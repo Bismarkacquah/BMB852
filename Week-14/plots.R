@@ -6,8 +6,6 @@ stopifnot(all(is.finite(counts)), all(counts >= 0), all(colSums(counts) > 0))
 cpm <- sweep(counts, 2, colSums(counts) / 1e6, "/")
 keep <- rowSums(cpm >= 1) >= min(table(design$group))
 expression <- log2(cpm[keep, , drop = FALSE] + 1)
-variability <- apply(expression, 1, var)
-ranked <- order(variability, decreasing = TRUE)
 pca <- prcomp(t(expression), center = TRUE)
 variance <- 100 * pca$sdev^2 / sum(pca$sdev^2)
 scores <- data.frame(design[, c("sample", "group")], pca$x[, 1:2], row.names = NULL)
@@ -30,16 +28,34 @@ legend("top", legend = design$group[groups], col = design$color[groups],
        pch = shapes[design$group[groups]], horiz = TRUE, bty = "n")
 dev.off()
 
-top <- head(ranked[variability[ranked] > 0], 30)
-scaled <- t(scale(t(expression[top, , drop = FALSE])))
+design$group <- factor(design$group, levels = c("NT", "NaP"))
+rownames(design) <- design$sample
+dds <- DESeq2::DESeqDataSetFromMatrix(counts[keep, , drop = FALSE], design, ~ group)
+dds <- DESeq2::DESeq(dds, quiet = TRUE)
+de <- DESeq2::results(dds, contrast = c("group", "NaP", "NT"), alpha = 0.05)
+transformed <- SummarizedExperiment::assay(DESeq2::varianceStabilizingTransformation(
+    dds, blind = FALSE
+))
+heatmap_variance <- apply(transformed, 1, var)
+significant <- which(!is.na(de$padj) & de$padj < 0.05)
+up <- sum(de$log2FoldChange[significant] > 0)
+down <- sum(de$log2FoldChange[significant] < 0)
+cat("FDR < 0.05: higher in NaP =", up, "; lower in NaP =", down, "\n")
+top <- head(significant[order(heatmap_variance[significant], decreasing = TRUE)], 60)
+scaled <- t(scale(t(transformed[top, , drop = FALSE])))
 gene_tree <- as.dendrogram(hclust(dist(scaled), method = "complete"))
 sample_tree <- as.dendrogram(hclust(dist(t(scaled)), method = "complete"))
 row_order <- order.dendrogram(gene_tree)
 sample_order <- order.dendrogram(sample_tree)
 cat("Heatmap sample order:", colnames(scaled)[sample_order], "\n")
 ordered_genes <- table[which(keep)[top[row_order]], c("id", "name")]
-gene_labels <- ifelse(is.na(ordered_genes$name) | ordered_genes$name == "",
-                      ordered_genes$id, ordered_genes$name)
+ordered_genes$log2_fold_change_NaP_vs_NT <- de$log2FoldChange[top[row_order]]
+ordered_genes$adjusted_p_value <- de$padj[top[row_order]]
+cat("Displayed genes: higher in NaP =", sum(ordered_genes$log2_fold_change_NaP_vs_NT > 0),
+    "; lower in NaP =", sum(ordered_genes$log2_fold_change_NaP_vs_NT < 0), "\n")
+has_unique_name <- !is.na(ordered_genes$name) & nzchar(ordered_genes$name) &
+    !(duplicated(ordered_genes$name) | duplicated(ordered_genes$name, fromLast = TRUE))
+gene_labels <- ifelse(has_unique_name, ordered_genes$name, ordered_genes$id)
 write.csv(cbind(ordered_genes, scaled[row_order, sample_order]),
           "heatmap-z-scores.csv", row.names = FALSE)
 limit <- 2
@@ -50,14 +66,14 @@ gene_positions <- seq_len(nrow(display))
 sample_limits <- range(sample_positions) + c(-0.5, 0.5)
 gene_limits <- range(gene_positions) + c(-0.5, 0.5)
 
-png("heatmap.png", width = 1850, height = 1600, res = 175, type = "cairo")
+png("heatmap.png", width = 1850, height = 2400, res = 175, type = "cairo")
 layout(rbind(c(0, 1, 0, 0), c(0, 2, 0, 0), c(0, 3, 0, 0),
              c(4, 5, 6, 7), c(0, 8, 0, 0)),
-       widths = c(1.25, 5, 2, 1.15), heights = c(0.65, 1, 0.25, 6.5, 0.8))
+       widths = c(1.25, 5, 2, 1.15), heights = c(0.65, 1, 0.25, 10.5, 0.8))
 par(oma = c(0, 0.6, 0, 0), mar = rep(0, 4), xaxs = "i", yaxs = "i")
 plot.new()
 text(0.5, 0.57, "MRSA RNA-seq heatmap", font = 2, cex = 1.4)
-text(0.5, 0.1, sprintf("%d most variable genes", nrow(display)), cex = 0.9)
+text(0.5, 0.1, sprintf("%d most variable DE genes at FDR < 0.05", nrow(display)), cex = 0.9)
 plot(sample_tree, leaflab = "none", axes = FALSE, xlim = sample_limits)
 
 plot.new()

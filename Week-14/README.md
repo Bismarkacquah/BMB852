@@ -6,9 +6,13 @@ This week I used RNA-seq counts from the Biostar plotting assignment to see how 
 
 I converted the raw counts to counts per million (CPM) so samples with different total read counts could be compared. I kept genes with at least 1 CPM in at least three samples, then applied a log transformation to reduce the influence of large counts.
 
-I used all 2,514 genes that passed the filter for PCA. Each point on the plot is one sample. For the heatmap, I used the 30 genes that varied the most across samples. The trees show which samples and genes have similar expression patterns. The strip above the heatmap marks each sample's group. Each row is labeled with a gene name or ID. Red means the sample is above that gene's average, and blue means it is below. The color scale runs from −2 to +2 row z-scores.
+I used all 2,514 genes that passed the filter for PCA. Each point on the plot is one sample.
 
-To rerun my plots, install GNU Make, curl, and R with Cairo graphics, then run `make` from this folder. It downloads both input files and runs `plots.R`. To rerun the instructor's scripts on the same data, install optparse, ggplot2, DESeq2, and ComplexHeatmap, then run `make reference`.
+For the heatmap, I gave DESeq2 the original counts for those 2,514 genes. It estimated a normalization factor for each sample, compared NaP against NT, and applied a variance-stabilizing transformation. I kept genes with adjusted p-values below 0.05 and drew the 60 that varied most across the transformed samples.
+
+Each heatmap row is scaled to a z-score. Red means above that gene's average, blue means below, and white is near the average. The colors stop at −2 and +2. The trees show which genes and samples have similar profiles. The strip above the heatmap identifies each sample's group, and I used gene IDs when a name was missing or repeated.
+
+To rerun my plots, install GNU Make, curl, and R with Cairo graphics and DESeq2, then run `make` from this folder. It downloads both input files and runs `plots.R`. To rerun the instructor's scripts on the same data, also install optparse, ggplot2, and ComplexHeatmap, then run `make reference`.
 
 ## What I found
 
@@ -16,14 +20,14 @@ In my PCA plot, PC1 explained 67.2% of the variation and separated all three NT 
 
 ![PCA plot showing NT and NaP separated along PC1](pca.png)
 
-In the heatmap, the three NT samples clustered together, and so did the three NaP samples. Most of the displayed genes had higher expression in NT, while a smaller set had higher expression in NaP.
+DESeq2 found 858 genes below the 0.05 FDR cutoff. Relative to NT, 414 had higher expression in NaP and 444 had lower expression in NaP. Of the 60 genes shown in the heatmap, 11 were higher and 49 were lower in NaP. The larger blue block on the NaP side reflects how I selected the most variable genes.
 
-![Clustered heatmap showing all six samples, their NT or NaP group, and labels for the 30 most variable genes](heatmap.png)
+![Clustered heatmap showing the six NT and NaP samples and the 60 most variable differentially expressed genes](heatmap.png)
 
-The experiment looks successful at separating the groups in these six samples. The NaP samples were more consistent on the PCA plot. The spread within NT shows that the replicates agreed more closely on some expression patterns than on others.
+Both plots separate the three NT samples from the three NaP samples. The NaP branches in the heatmap are shorter, and NT3 joins NT1 and NT2 later. That matches the greater spread within NT on the PCA plot. I chose heatmap genes using the same group labels, so the PCA across all filtered genes gives a broader view of the group separation.
 
 ## How my plots compared with Biostar's
 
 The instructor's PCA also separated the two groups and showed NT3 apart from NT1 and NT2. Its first two components explained 92% and 4% of the variation. The instructor used DESeq2's variance-stabilizing transformation and the 500 most variable genes. I used log-transformed CPM and all 2,514 genes that passed my filter.
 
-The instructor's heatmap showed 2,673 genes and grouped the samples the same way. I limited mine to 30 genes so I could see individual rows more clearly. Both of my plots use base R and save the plotted values as CSV files so I can check the results.
+The instructor's heatmap on the assigned counts showed 2,673 genes and also grouped samples by NT and NaP. I followed the tutorial's differential-expression example and limited my heatmap to 60 genes so I could label every row. My heatmap table saves the gene IDs, sample z-scores, log2 fold changes, and adjusted p-values.
