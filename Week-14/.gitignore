@@ -1,2 +1,3 @@
-/data/
-/results/reference/*.R
+/counts.csv
+/design.csv
+/reference-*.R

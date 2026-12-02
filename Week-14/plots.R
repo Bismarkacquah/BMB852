@@ -1,5 +1,5 @@
-design <- read.csv("data/design.csv")
-table <- read.csv("data/counts.csv", check.names = FALSE)
+design <- read.csv("design.csv")
+table <- read.csv("counts.csv", check.names = FALSE)
 stopifnot(!anyDuplicated(design$sample), setequal(names(table)[-(1:2)], design$sample))
 counts <- as.matrix(table[, design$sample])
 stopifnot(all(is.finite(counts)), all(counts >= 0), all(colSums(counts) > 0))
@@ -10,10 +10,10 @@ ranked <- order(variability, decreasing = TRUE)
 pca <- prcomp(t(expression), center = TRUE)
 variance <- 100 * pca$sdev^2 / sum(pca$sdev^2)
 scores <- data.frame(design[, c("sample", "group")], pca$x[, 1:2], row.names = NULL)
-write.csv(scores, "results/pca-scores.csv", row.names = FALSE)
+write.csv(scores, "pca-scores.csv", row.names = FALSE)
 cat(nrow(expression), "genes retained. PC1 and PC2:", round(variance[1:2], 2), "\n")
 
-png("results/pca.png", width = 1600, height = 1100, res = 175, type = "cairo")
+png("pca.png", width = 1600, height = 1100, res = 175, type = "cairo")
 par(las = 1, mar = c(5, 5, 4, 2))
 plot(PC2 ~ PC1, scores, type = "n", xlim = extendrange(scores$PC1, f = 0.18),
      ylim = extendrange(scores$PC2, f = 0.22),
@@ -36,11 +36,11 @@ sample_order <- hclust(dist(t(scaled)), method = "complete")$order
 cat("Heatmap sample order:", colnames(scaled)[sample_order], "\n")
 ordered_genes <- table[top[row_order], c("id", "name")]
 write.csv(cbind(ordered_genes, scaled[row_order, sample_order]),
-          "results/heatmap-z-scores.csv", row.names = FALSE)
+          "heatmap-z-scores.csv", row.names = FALSE)
 limit <- 2
 colors <- colorRampPalette(c("#17638C", "#FAFAFA", "#A84320"))(101)
 display <- pmax(pmin(scaled[row_order, sample_order], limit), -limit)
-png("results/heatmap.png", width = 1500, height = 1600, res = 170, type = "cairo")
+png("heatmap.png", width = 1500, height = 1600, res = 170, type = "cairo")
 layout(matrix(c(1, 2), nrow = 1), widths = c(5, 1.2))
 par(mar = c(5, 2, 5, 2))
 image(seq_len(ncol(display)), seq_len(nrow(display)), t(display),
