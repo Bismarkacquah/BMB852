@@ -6,7 +6,7 @@ This week I used RNA-seq counts from the Biostar plotting assignment to see how 
 
 I converted the raw counts to counts per million (CPM) so samples with different total read counts could be compared. I kept genes with at least 1 CPM in at least three samples, then applied a log transformation to reduce the influence of large counts.
 
-I used all 2,514 genes that passed the filter for PCA. Each point on the plot is one sample. For the heatmap, I used the 30 genes that varied the most across samples and grouped samples with similar expression patterns. Each row is one gene. The colors show which samples are above or below that gene's average.
+I used all 2,514 genes that passed the filter for PCA. Each point on the plot is one sample. For the heatmap, I used the 30 genes that varied the most across samples. The trees show which samples and genes have similar expression patterns. The strip above the heatmap marks each sample's group. Each row is labeled with a gene name or ID. Red means the sample is above that gene's average, and blue means it is below. The color scale runs from −2 to +2 row z-scores.
 
 To rerun my plots, install GNU Make, curl, and R with Cairo graphics, then run `make` from this folder. It downloads both input files and runs `plots.R`. To rerun the instructor's scripts on the same data, install optparse, ggplot2, DESeq2, and ComplexHeatmap, then run `make reference`.
 
@@ -18,7 +18,7 @@ In my PCA plot, PC1 explained 67.2% of the variation and separated all three NT 
 
 In the heatmap, the three NT samples clustered together, and so did the three NaP samples. Most of the displayed genes had higher expression in NT, while a smaller set had higher expression in NaP.
 
-![Heatmap of the 30 most variable genes across the six samples](heatmap.png)
+![Clustered heatmap showing all six samples, their NT or NaP group, and labels for the 30 most variable genes](heatmap.png)
 
 The experiment looks successful at separating the groups in these six samples. The NaP samples were more consistent on the PCA plot. The spread within NT shows that the replicates agreed more closely on some expression patterns than on others.
 
