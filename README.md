@@ -20,3 +20,5 @@ Each folder contains that week's assignment, results, and supporting files.
 - **[Week 10](Week-10/)**: Moss ChIP-seq peak calling and replicate comparison
 - **[Week 11](Week-11/)**: RNA-seq coverage and gene expression assessment in IGV
 - **[Week 12](Week-12/)**: Transcript-level and gene-level RNA-seq count matrices
+- **[Week 13](Week-13/)**: Evaluate RNA-seq simulations with edgeR and DESeq2
+- **[Week 14](Week-14/)**: RNA-seq PCA and clustered heatmap
