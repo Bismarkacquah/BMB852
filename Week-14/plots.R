@@ -66,14 +66,14 @@ gene_positions <- seq_len(nrow(display))
 sample_limits <- range(sample_positions) + c(-0.5, 0.5)
 gene_limits <- range(gene_positions) + c(-0.5, 0.5)
 
-png("heatmap.png", width = 1850, height = 2400, res = 175, type = "cairo")
+png("heatmap.png", width = 1700, height = 2950, res = 175, type = "cairo")
 layout(rbind(c(0, 1, 0, 0), c(0, 2, 0, 0), c(0, 3, 0, 0),
              c(4, 5, 6, 7), c(0, 8, 0, 0)),
-       widths = c(1.25, 5, 2, 1.15), heights = c(0.65, 1, 0.25, 10.5, 0.8))
+       widths = c(0.85, 4.25, 2.2, 1.2), heights = c(0.85, 1, 0.28, 13, 1))
 par(oma = c(0, 0.6, 0, 0), mar = rep(0, 4), xaxs = "i", yaxs = "i")
 plot.new()
-text(0.5, 0.57, "MRSA RNA-seq heatmap", font = 2, cex = 1.4)
-text(0.5, 0.1, sprintf("%d most variable DE genes at FDR < 0.05", nrow(display)), cex = 0.9)
+text(0.5, 0.65, "MRSA RNA-seq heatmap", font = 2, cex = 1.75)
+text(0.5, 0.22, sprintf("%d most variable DE genes at FDR < 0.05", nrow(display)), cex = 1.1)
 plot(sample_tree, leaflab = "none", axes = FALSE, xlim = sample_limits)
 
 plot.new()
@@ -87,23 +87,23 @@ image(sample_positions, gene_positions, t(display), xlim = sample_limits, ylim =
 
 plot.new()
 plot.window(xlim = c(0, 1), ylim = gene_limits)
-segments(0, gene_positions, 0.07, gene_positions, col = "grey60")
-text(0.1, gene_positions, gene_labels, adj = c(0, 0.5), cex = 0.68)
+segments(0, gene_positions, 0.055, gene_positions, col = "grey55")
+text(0.08, gene_positions, gene_labels, adj = c(0, 0.5), cex = 1.05)
 
 par(mar = c(0, 0, 0, 1))
 plot.new()
 plot.window(xlim = c(0, 1), ylim = c(0, 1))
 legend("top", title = "Group", legend = design$group[groups],
-       fill = design$color[groups], border = NA, bty = "n", cex = 0.9)
+       fill = design$color[groups], border = NA, bty = "n", cex = 1.2)
 steps <- seq(-limit, limit, length.out = length(colors))
 key_y <- function(z) 0.4 + 0.11 * z
-text(0.06, 0.69, "Row z-score", adj = 0, font = 2, cex = 0.8)
+text(0.06, 0.69, "Row z-score", adj = 0, font = 2, cex = 1.05)
 rect(0.12, key_y(head(steps, -1)), 0.38, key_y(tail(steps, -1)),
      col = colors[-length(colors)], border = NA)
-text(0.5, key_y(-limit:limit), -limit:limit, adj = 0, cex = 0.8)
+text(0.5, key_y(-limit:limit), -limit:limit, adj = 0, cex = 1.05)
 
 par(mar = rep(0, 4))
 plot.new()
 plot.window(xlim = sample_limits, ylim = c(0, 1))
-text(sample_positions, 0.76, colnames(display), srt = 45, adj = 1, cex = 0.85)
+text(sample_positions, 0.58, colnames(display), font = 2, cex = 1.25)
 dev.off()
