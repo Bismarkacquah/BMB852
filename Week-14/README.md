@@ -12,7 +12,7 @@ For the heatmap, I gave DESeq2 the original counts for those 2,514 genes. It est
 
 Each heatmap row is scaled to a z-score. Red means above that gene's average, blue means below, and white is near the average. The colors stop at −2 and +2. The trees show which genes and samples have similar profiles. The strip above the heatmap identifies each sample's group, and I used gene IDs when a name was missing or repeated.
 
-To rerun my plots, install GNU Make, curl, and R with Cairo graphics and DESeq2, then run `make` from this folder. It downloads both input files and runs `plots.R`. To rerun the instructor's scripts on the same data, also install optparse, ggplot2, and ComplexHeatmap, then run `make reference`.
+To rerun my plots, install GNU Make, curl, and R with Cairo graphics and DESeq2, then run `make` from this folder. It downloads both input files and runs `plots.R`. To rerun Dr. Albert's scripts on the same data, also install optparse, ggplot2, and ComplexHeatmap, then run `make reference`.
 
 ## What I found
 
@@ -26,8 +26,8 @@ DESeq2 found 858 genes below the 0.05 FDR cutoff. Relative to NT, 414 had higher
 
 Both plots separate the three NT samples from the three NaP samples. The NaP branches in the heatmap are shorter, and NT3 joins NT1 and NT2 later. That matches the greater spread within NT on the PCA plot. I chose heatmap genes using the same group labels, so the PCA across all filtered genes gives a broader view of the group separation.
 
-## How my plots compared with Biostar's
+## How my plots compared with Dr. Albert's
 
-The instructor's PCA also separated the two groups and showed NT3 apart from NT1 and NT2. Its first two components explained 92% and 4% of the variation. The instructor used DESeq2's variance-stabilizing transformation and the 500 most variable genes. I used log-transformed CPM and all 2,514 genes that passed my filter.
+Dr. Albert's PCA also separated the two groups and showed NT3 apart from NT1 and NT2. Its first two components explained 92% and 4% of the variation. Dr. Albert used DESeq2's variance-stabilizing transformation and the 500 most variable genes. I used log-transformed CPM and all 2,514 genes that passed my filter.
 
-The instructor's heatmap on the assigned counts showed 2,673 genes and also grouped samples by NT and NaP. I followed the tutorial's differential-expression example and limited my heatmap to 60 genes so I could label every row. My heatmap table saves the gene IDs, sample z-scores, log2 fold changes, and adjusted p-values.
+Dr. Albert's heatmap on the assigned counts showed 2,673 genes and also grouped samples by NT and NaP. I followed the tutorial's differential-expression example and limited my heatmap to 60 genes so I could label every row. My heatmap table saves the gene IDs, sample z-scores, log2 fold changes, and adjusted p-values.
