@@ -1,6 +1,6 @@
 .PHONY: all reference
 all: design.csv counts.csv
-	Rscript plots.R
+	Rscript src/plots.R
 
 design.csv:
 	curl -fsSL https://data.biostarhandbook.com/data/design.mrsa.2026.csv -o $@.tmp
